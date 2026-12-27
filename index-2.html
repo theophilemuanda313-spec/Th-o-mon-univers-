@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b75">
+<title>THÉO – MON UNIVERS</title>
+<style>
+:root{--blue:#123b75;--light:#eef4ff;--ink:#17243a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f7fc;color:var(--ink)}
+header{background:var(--blue);color:white;padding:26px 18px 22px;text-align:center}
+header h1{margin:0;font-size:1.65rem}header p{margin:8px 0 0;color:#dbe8ff}
+main{max-width:760px;margin:auto;padding:18px}
+.intro{background:white;border-radius:16px;padding:18px;box-shadow:0 3px 14px #102b5012}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+button.card{border:0;border-radius:14px;background:white;padding:18px 12px;text-align:left;color:var(--ink);box-shadow:0 3px 14px #102b5012;font-size:1rem;min-height:94px}
+.card strong{display:block;color:var(--blue);font-size:1.04rem;margin-bottom:5px}
+#panel{background:white;border-radius:16px;padding:18px;margin-top:16px;min-height:130px;box-shadow:0 3px 14px #102b5012}
+textarea{width:100%;min-height:130px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+.small{font-size:.88rem;color:#53627a}
+footer{text-align:center;padding:25px;color:#66758d;font-size:.85rem}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>THÉO – MON UNIVERS</h1><p>La foi, le savoir et la découverte.</p></header>
+<main>
+<section class="intro"><h2>Bienvenue dans ton univers</h2><p>Un espace pour nourrir la foi, approfondir le savoir et découvrir le monde.</p><p class="small">Première version de démonstration. Les contenus seront enrichis progressivement.</p></section>
+<section class="grid" aria-label="Rubriques">
+<button class="card" onclick="show('Foi & prière','Un espace pour les prières, les méditations et les textes bibliques.')"><strong>🙏 Foi & prière</strong>Prières et méditations</button>
+<button class="card" onclick="show('Philosophie','Réflexions, notions et citations philosophiques.')"><strong>📚 Philosophie</strong>Penser et réfléchir</button>
+<button class="card" onclick="show('Apprentissage','Français, latin et autres leçons à découvrir.')"><strong>🎓 Apprentissage</strong>Langues et connaissances</button>
+<button class="card" onclick="show('Culture générale','Découvrir les sciences, l’histoire et le monde.')"><strong>🌍 Culture générale</strong>Découvertes</button>
+<button class="card" onclick="show('Liturgie','Calendrier liturgique et lectures de la messe. Une connexion sera nécessaire pour actualiser les données.')"><strong>⛪ Liturgie</strong>Calendrier et lectures</button>
+<button class="card" onclick="show('Dictionnaire','Un dictionnaire multilingue sera ajouté. Les traductions en kiyombe/yombe et kikongo devront être vérifiées par des locuteurs compétents.')"><strong>🗣️ Dictionnaire</strong>Plusieurs langues</button>
+<button class="card" onclick="journal()"><strong>✍️ Mon journal</strong>Écrire et conserver ses notes</button>
+<button class="card" onclick="show('Actualités','Cette rubrique nécessitera Internet pour afficher des informations récentes.')"><strong>📰 Actualités</strong>Informations en ligne</button>
+</section>
+<section id="panel"><h2>Choisis une rubrique</h2><p>Appuie sur une carte pour commencer.</p></section>
+</main>
+<footer>THÉO – MON UNIVERS · Version de démonstration</footer>
+<script>
+function show(title,body){document.getElementById('panel').innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'}
+function journal(){const p=document.getElementById('panel');const saved=localStorage.getItem('theo-journal')||'';p.innerHTML='<h2>Mon journal</h2><p>Écris une pensée ou une note personnelle.</p><textarea id="note" placeholder="Écris ici..."></textarea><p><button onclick="localStorage.setItem(\'theo-journal\',document.getElementById(\'note\').value);document.getElementById(\'saved\').textContent=\'Note enregistrée sur cet appareil.\'">Enregistrer</button></p><p id="saved" class="small"></p>';document.getElementById('note').value=saved}
+</script>
+</body>
+</html>
